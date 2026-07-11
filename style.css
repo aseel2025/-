@@ -1,0 +1,757 @@
+/* ========================================
+   ملف CSS - بن الفخامة (Specialty Coffee)
+   تصميم فاخر بسيط مع ألوان دافئة
+   ======================================== */
+
+/* ========== متغيرات CSS (الألوان والخطوط) ========== */
+:root {
+    /* الألوان الأساسية */
+    --color-black: #1a1a1a;           /* أسود مطفي */
+    --color-beige: #f5f1ed;           /* بيج كريمي */
+    --color-copper: #b8860b;          /* نحاسي/برونزي */
+    --color-copper-light: #d4a574;    /* نحاسي فاتح */
+    --color-white: #ffffff;           /* أبيض */
+    --color-gray: #666666;            /* رمادي */
+    --color-gray-light: #e8e8e8;      /* رمادي فاتح */
+    
+    /* الخطوط */
+    --font-serif: 'Playfair Display', serif;    /* خط عربي كلاسيكي للعناوين */
+    --font-sans: 'Cairo', sans-serif;           /* خط عربي عصري للنصوص */
+    
+    /* المسافات */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 4rem;
+    
+    /* الظلال */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+    
+    /* الانتقالات */
+    --transition: all 0.3s ease;
+}
+
+/* ========== إعادة تعيين CSS (Reset) ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-black);
+    background-color: var(--color-beige);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ========== عام (General) ========== */
+
+/* حاوية الموقع */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* العناوين الرئيسية للأقسام */
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-black);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    padding-bottom: var(--spacing-md);
+}
+
+/* خط تحت العنوان */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-copper), var(--color-copper-light));
+    border-radius: 2px;
+}
+
+/* الأزرار */
+.btn {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--color-copper);
+    color: var(--color-white);
+    border: 2px solid var(--color-copper);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-copper-light);
+    border-color: var(--color-copper-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ========== قسم البداية (Hero Section) ========== */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* خلفية البطل */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* طبقة الظل على الخلفية */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 26, 0.5);
+    z-index: 2;
+}
+
+/* محتوى البطل */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: var(--color-white);
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 300;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.95;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* حركة الظهور */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== قسم القصة (About Section) ========== */
+
+.about {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.about-text {
+    order: 2;
+}
+
+.about-text p {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--color-gray);
+}
+
+.about-image {
+    order: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: var(--transition);
+}
+
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+/* ========== قسم القائمة (Menu Section) ========== */
+
+.menu {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-beige);
+}
+
+/* أزرار التصفية */
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--color-copper);
+    background-color: transparent;
+    color: var(--color-copper);
+    border-radius: 25px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--color-copper);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+/* شبكة المنتجات */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* بطاقة المنتج */
+.menu-item {
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    cursor: pointer;
+    opacity: 1;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.menu-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* إخفاء العناصر غير المرغوبة */
+.menu-item.hidden {
+    display: none;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* صورة المنتج */
+.menu-item-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: var(--color-gray-light);
+}
+
+.menu-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.menu-item:hover .menu-item-image img {
+    transform: scale(1.1);
+}
+
+/* محتوى المنتج */
+.menu-item-content {
+    padding: var(--spacing-md);
+}
+
+.menu-item-content h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--color-black);
+    margin-bottom: var(--spacing-sm);
+}
+
+.menu-item-content p {
+    color: var(--color-gray);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.price {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-copper);
+}
+
+/* ========== زر الواتساب العائم ========== */
+
+.floating-whatsapp {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    animation: bounce 2s infinite;
+}
+
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background-color: #25d366;
+    color: var(--color-white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1ea952;
+    transform: scale(1.1);
+}
+
+.whatsapp-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* حركة الارتداد */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ========== قسم الموقع والتواصل (Location Section) ========== */
+
+.location {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-white);
+}
+
+.location-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: start;
+}
+
+.location-map {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.info-item {
+    padding: var(--spacing-md);
+    background-color: var(--color-beige);
+    border-radius: 8px;
+    border-right: 4px solid var(--color-copper);
+}
+
+.info-item h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-black);
+    margin-bottom: var(--spacing-sm);
+}
+
+.info-item p {
+    color: var(--color-gray);
+    line-height: 1.8;
+}
+
+.info-item a {
+    color: var(--color-copper);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.info-item a:hover {
+    color: var(--color-copper-light);
+    text-decoration: underline;
+}
+
+.working-hours p {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* روابط التواصل الاجتماعي */
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-copper);
+    color: var(--color-white);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--color-copper-light);
+    transform: translateY(-3px);
+}
+
+.social-links svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ========== تذييل الصفحة (Footer) ========== */
+
+.footer {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0 var(--spacing-md);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-section h4 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-copper);
+}
+
+.footer-section p {
+    color: #cccccc;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-section a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--color-copper);
+}
+
+.social-links-footer {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid #333333;
+    color: #999999;
+}
+
+/* ========== التجاوب مع الأجهزة المختلفة (Responsive Design) ========== */
+
+/* الأجهزة اللوحية (Tablets) */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text {
+        order: 1;
+    }
+
+    .about-image {
+        order: 2;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .location-content {
+        grid-template-columns: 1fr;
+    }
+
+    .location-map {
+        height: 300px;
+    }
+
+    .floating-whatsapp {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .whatsapp-btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.85rem;
+    }
+}
+
+/* الهواتف الذكية (Mobile Phones) */
+@media (max-width: 480px) {
+    :root {
+        --spacing-md: 1.5rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .section-title::after {
+        width: 60px;
+    }
+
+    .hero {
+        height: 80vh;
+    }
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.9rem;
+    }
+
+    .about {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .about-text p {
+        font-size: 0.95rem;
+    }
+
+    .menu {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .menu-filters {
+        gap: var(--spacing-sm);
+    }
+
+    .filter-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.85rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .menu-item-image {
+        height: 150px;
+    }
+
+    .location {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .location-content {
+        gap: var(--spacing-md);
+    }
+
+    .location-map {
+        height: 250px;
+    }
+
+    .info-item {
+        padding: var(--spacing-md);
+    }
+
+    .info-item h3 {
+        font-size: 1rem;
+    }
+
+    .social-links {
+        gap: var(--spacing-sm);
+    }
+
+    .social-links a {
+        width: 35px;
+        height: 35px;
+    }
+
+    .social-links svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .floating-whatsapp {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .whatsapp-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.75rem;
+        gap: var(--spacing-xs);
+    }
+
+    .whatsapp-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .footer-section h4 {
+        font-size: 1rem;
+    }
+}
+
+/* ========== تحسينات الأداء والسلاسة ========== */
+
+/* تفعيل التسريع بالأجهزة */
+.menu-item,
+.btn,
+.whatsapp-btn,
+.social-links a {
+    will-change: transform;
+}
+
+/* تحسين الأداء على الأجهزة المحمولة */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
